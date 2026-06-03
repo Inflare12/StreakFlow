@@ -1,0 +1,87 @@
+{
+  "name": "streakflow",
+  "version": "0.1.0",
+  "description": "A gamified focus tracking app with streaks, XP, leagues, coaching, and cross-platform packaging.",
+  "author": "StreakFlow",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "desktop:dev": "electron electron/main.cjs",
+    "desktop:pack": "set NODE_OPTIONS=--max-old-space-size=4096&& next build && electron-builder --win --dir",
+    "desktop:dist": "set NODE_OPTIONS=--max-old-space-size=4096&& next build && electron-builder --win nsis",
+    "desktop:pack:ready": "electron-builder --win --dir",
+    "desktop:dist:ready": "electron-builder --win nsis",
+    "mobile:sync": "set NODE_OPTIONS=--max-old-space-size=4096&& next build && npx cap sync",
+    "mobile:android": "npm run mobile:sync && npx cap open android",
+    "mobile:ios": "npm run mobile:sync && npx cap open ios",
+    "lint": "next lint",
+    "typecheck": "set NODE_OPTIONS=--max-old-space-size=4096&& tsc --noEmit"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.streakflow.app",
+    "productName": "StreakFlow",
+    "files": [
+      ".next/**/*",
+      "app/**/*",
+      "components/**/*",
+      "electron/**/*",
+      "hooks/**/*",
+      "lib/**/*",
+      "public/**/*",
+      "store/**/*",
+      "types/**/*",
+      "middleware.ts",
+      "next.config.mjs",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.45.4",
+    "clsx": "^2.1.1",
+    "date-fns": "^3.6.0",
+    "lucide-react": "^0.468.0",
+    "next": "^14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.12.7",
+    "stripe": "^16.2.0",
+    "tailwind-merge": "^2.4.0",
+    "zod": "^3.23.8",
+    "zustand": "^4.5.4"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2",
+    "@types/node": "^20.14.10",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.19",
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.5",
+    "postcss": "^8.4.39",
+    "tailwindcss": "^3.4.4",
+    "typescript": "^5.5.3"
+  }
+}
